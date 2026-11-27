@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Engine 3D Viewer</title>
+  <meta name="description" content="Interactive 3D engine component viewer built with plain HTML, CSS and JavaScript." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark"></span>Engine<b>3D</b></div>
+    <nav>
+      <a href="#viewer">Viewer</a>
+      <a href="#components">Components</a>
+    </nav>
+  </header>
+
+  <main class="layout" id="viewer">
+    <section class="intro">
+      <p class="eyebrow">Inline-4 · Interactive model</p>
+      <h1>Explore the engine from every angle.</h1>
+      <p class="lead">Drag the model to rotate it, scroll or pinch to zoom, and pick a component to highlight it. Built with only HTML, CSS 3D transforms and a little JavaScript.</p>
+
+      <div class="controls">
+        <div class="btn-row" role="group" aria-label="Preset views">
+          <button data-view="iso" class="active">Iso</button>
+          <button data-view="front">Front</button>
+          <button data-view="side">Side</button>
+          <button data-view="top">Top</button>
+        </div>
+
+        <label class="slider">
+          <span>Pitch <output id="pitchOut">0°</output></span>
+          <input type="range" id="pitch" min="-89" max="89" value="-22" />
+        </label>
+        <label class="slider">
+          <span>Yaw <output id="yawOut">0°</output></span>
+          <input type="range" id="yaw" min="-180" max="180" value="-35" />
+        </label>
+
+        <div class="btn-row">
+          <button id="autoBtn" aria-pressed="true">Auto‑rotate</button>
+          <button id="explodeBtn" aria-pressed="false">Exploded view</button>
+          <button id="resetBtn">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage-wrap">
+      <div class="viewport" id="viewport" tabindex="0" aria-label="3D engine viewer. Drag or use arrow keys to rotate.">
+        <div class="scene" id="scene"></div>
+        <div class="hint">Drag to rotate · Scroll to zoom</div>
+        <div class="zoom">
+          <button id="zoomIn" aria-label="Zoom in">+</button>
+          <button id="zoomOut" aria-label="Zoom out">−</button>
+        </div>
+      </div>
+      <div class="info" id="info">
+        <h2 id="infoTitle">Select a component</h2>
+        <p id="infoText">Click a part on the model or in the list below to learn what it does.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="components" id="components">
+    <h2>Components</h2>
+    <ul class="comp-list" id="compList"></ul>
+  </section>
+
+  <footer class="foot">Pure HTML · CSS · JS — no libraries.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
